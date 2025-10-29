@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { RandomWord } from '../Main/styleMain';
 import GeneratingTokensIcon from '@mui/icons-material/GeneratingTokens';
+import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 
 function RandomWords({ getInfo }) {
   const [loadWord, setLoadWord] = useState(false);
@@ -37,9 +38,6 @@ function RandomWords({ getInfo }) {
     setTimeout(() => {
       setLoadWord(false);
       setWord(words[a]);
-      //   const old = JSON.parse(localStorage.getItem('savedWord')) || [];
-      //   const add = [...old, randomWord];
-      //   localStorage.setItem('savedWord', JSON.stringify(add));
     }, 3000);
   }
   useEffect(() => {
@@ -52,14 +50,21 @@ function RandomWords({ getInfo }) {
         <div>
           <nav>
             <h2>Word of the Day</h2>
-            <button
-              onClick={() => handleClickBtn()}
-              style={{
-                backgroundColor: 'orange',
-              }}
-            >
-              Generete Word <GeneratingTokensIcon />
-            </button>
+            <div style={{ display: 'flex', justifyContent: 'center' }}>
+              <button
+                onClick={() => handleClickBtn()}
+                style={{
+                  backgroundColor: 'orange',
+                  display: 'flex',
+                  justifyContent: 'center',
+                  gap: 10,
+                  alignItems: 'center',
+                }}
+              >
+                Generete Word <GeneratingTokensIcon />
+              </button>
+            </div>
+
             <div
               style={{ display: loadWord ? 'flex' : 'none' }}
               className="loadd"
